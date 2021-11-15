@@ -1,0 +1,44 @@
+---
+fork: Byzantium
+group: Environmental Information
+---
+
+## Notes
+
+For out of bound bytes, 0s will be copied.
+
+## Stack input
+
+0. `Integer`: byte index in the memory where the result will be copied.
+1. `Integer`: byte index in the code to the read position start.
+2. `Integer`: how many bytes to copy.
+
+## Examples
+
+| Return data |
+|---------:|
+| `0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF` |
+
+| Input 1 | * | Input 2 |
+|------:|--:|--:|
+| `0` | * | `0` |
+| `0` | * | `31` |
+| `32` | * | `8` |
+
+| Memory before |
+|--------------:|
+| `0` |
+
+| Memory after input 1 |
+|---------------------:|
+| `0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF` |
+
+| Memory after input 1 then 2 |
+|----------------------------:|
+| `0xFF00000000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF` |
+
+## Error cases
+
+The transaction is reverted in those cases:
+- Not enough gas.
+- Not enough values on the stack.
